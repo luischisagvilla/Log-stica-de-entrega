@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Importante para que se vea bien en celular (mobile first) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logística</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <main class="tarjeta">
+    <!-- Encabezado -->
+    <header class="encabezado">
+      <h1>Logística de entrega</h1>
+    </header>
+
+    <!-- ========== PASO 1: Ciudades (nodos) ========== -->
+    <section>
+      <h2>Ingrese las ciudades en las que se van a realizar entregas:</h2>
+      <div class="fila-ciudad">
+        <input type="text" id="inputCiudad" placeholder="......................">
+        <button id="btnGuardarCiudad">Agregar</button>
+      </div>
+      <p class="mensaje" id="mensajeCiudad"></p>
+
+      <!-- Aquí se muestra la lista de ciudades guardadas -->
+       <p>Ciudades ingresadas: </p>
+      <ul id="listaCiudades" class="caja-lista"></ul>
+    </section>
+
+    <!-- ========== PASO 2: Conexiones directas ========== -->
+    <section>
+      <h2>Ingrese la conexión "ruta directa":</h2>
+
+      <div class="fila-conexion">
+        <div class="campo">
+          <label for="inputCiudad1">Ciudad 1</label>
+          <input type="text" id="inputCiudad1" list="datalistCiudades" placeholder=".....................">
+        </div>
+
+        <span class="flecha">&rarr;</span>
+
+        <div class="campo">
+          <label for="inputCiudad2">Ciudad 2</label>
+          <input type="text" id="inputCiudad2" list="datalistCiudades" placeholder=".....................">
+        </div>
+      </div>
+
+      <div class="fila-distancia">
+        <label for="inputDistancia">Distancia:</label>
+        <input type="number" id="inputDistancia" min="1" step="any" placeholder="0">
+        <span>Km</span>
+      </div>
+
+      <button id="btnGuardarConexion">Guardar</button>
+      <p class="mensaje" id="mensajeConexion"></p>
+
+      <!-- Sugerencias de ciudades para los campos de texto (se llena desde logica.js) -->
+      <datalist id="datalistCiudades"></datalist>
+
+      <!-- Tabla con las conexiones guardadas -->
+      <div class="contenedor-tabla">
+        <table>
+          <thead>
+            <tr>
+              <th>Ciudad A</th>
+              <th>Ciudad B</th>
+              <th>Distancia</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== PASO 3: Consultar rutas ========== -->
+    <section>
+      <h2>Cálculo de la ruta:</h2>
+
+      <div class="fila-conexion fila-ruta">
+        <div class="campo">
+          <label for="inputOrigen">Partida:</label>
+          <input type="text" id="inputOrigen" list="datalistCiudades" placeholder="............">
+        </div>
+
+        <span class="flecha">&rarr;</span>
+
+        <div class="campo">
+          <label for="inputDestino">Llegada:</label>
+          <input type="text" id="inputDestino" list="datalistCiudades" placeholder="............">
+        </div>
+      </div>
+
+      <button id="btnConsultar">Consultar</button>
+      <p class="mensaje" id="mensajeConsulta"></p>
+
+      <!-- Resultados -->
+      <div class="resultado">
+        <span class="etiqueta">Ruta directa:</span>
+        <span id="resultadoDirecta" class="valor">—</span>
+      </div>
+      <div class="resultado">
+        <span class="etiqueta">Mejor ruta:</span>
+        <span id="resultadoMejor" class="valor">—</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie">
+    <p>&copy; Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="logica.js"></script>
+</body>
+</html>
